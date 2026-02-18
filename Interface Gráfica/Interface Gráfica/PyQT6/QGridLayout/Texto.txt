@@ -1,0 +1,8 @@
+ O `QGridLayout` organiza widgets em uma grade bidimensional (linhas e colunas), 
+permitindo posicionamento preciso de elementos. Cada widget é adicionado com 
+`addWidget(widget, linha, coluna, rowSpan, colSpan)`, onde `rowSpan` e `colSpan` 
+definem quantas linhas/colunas o widget ocupa. É ideal para formulários complexos e 
+painéis de controle, oferecendo alinhamento consistente e adaptável. Por exemplo, 
+um formulário de login pode usar linhas para rótulos e colunas para inputs, enquanto 
+botões podem ocupar múltiplas colunas (`colSpan`). O layout ajusta automaticamente 
+o tamanho dos elementos com base no conteúdo e nas restrições definidas

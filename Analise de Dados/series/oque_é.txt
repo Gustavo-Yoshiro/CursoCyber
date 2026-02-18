@@ -1,0 +1,28 @@
+
+ Uma Série do Pandas é uma estrutura de dados unidimensional que consiste em:
+ ● Um array de dados que pode conter qualquer tipo (números, strings, objetos 
+Python, etc.)
+ ● Um array de índices associado, que rotula cada elemento do array de dados
+ ● Opcionalmente, um nome descritivo para a Série
+ Características principais:
+ ● Semelhante a uma única coluna em uma planilha ou tabela
+ ● Pode ser criada a partir de listas, arrays NumPy, ou dicionários
+ ● Suporta operações vetorizadas e possui métodos para análise estatística
+
+Series
+ idades = pd.Series([23, 35, 45], index=['Ana', 'Bruno', 'Carlos'])
+
+
+ print(serie.sum())       # Soma total
+ print(serie.mean())      # Média
+ print(serie.median())    # Mediana
+ print(serie.std())       # Desvio padrão
+ print(serie.min())       # Valor mínimo
+ print(serie.max())       # Valor máximo
+
+
+
+  # Filtra valores maiores que 20
+ print(serie[serie > 20])          
+# Soma apenas os valores maiores que 20
+ print((serie[serie > 20]).sum())

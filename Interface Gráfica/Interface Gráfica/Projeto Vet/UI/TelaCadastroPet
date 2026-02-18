@@ -1,0 +1,121 @@
+from PyQt6 import uic
+from PyQt6.QtWidgets import QMainWindow, QMessageBox
+from PyQt6.QtCore import QDate
+from Service.PetService import PetService
+from Service.TutorService import TutorService
+from utils.Validacao import Validadores
+from PyQt6.QtGui import QDoubleValidator
+
+class TelaCadastroPet(QMainWindow):
+    def __init__(self, usuario_atendente, tutor_id=None):
+        super().__init__()
+        # Carrega o arquivo UI diretamente
+        uic.loadUi("ui/TelaCadastroPetAtendente.ui", self)
+        
+        self.usuario_atendente = usuario_atendente
+        self.tutor_id = tutor_id
+        
+        # Configurações iniciais
+        self.setWindowTitle("Cadastrar Novo Pet")
+        self.setFixedSize(self.size())  # Tamanho fixo
+        
+        # Configurar data padrão (data atual)
+        self.input_data_nascimento.setDate(QDate.currentDate())
+        
+        # Configurar combobox de sexo
+        self.combo_sexo.addItems(["Masculino", "Feminino"])
+        
+        # Configurar máscaras/validações
+        self.input_peso.setValidator(QDoubleValidator(0, 999.99, 2, self))
+        
+        # Se um tutor foi especificado, carrega seus dados
+        if tutor_id:
+            self.carregar_dados_tutor()
+        
+        # Conectar eventos
+        self.btn_cadastrar.clicked.connect(self.cadastrar_pet)
+        self.btn_buscar_tutor.clicked.connect(self.buscar_tutor)
+
+    def carregar_dados_tutor(self):
+        """Carrega os dados do tutor associado"""
+        tutor = TutorService.buscar_tutor_por_id(self.tutor_id)
+        if tutor:
+            self.label_tutor.setText(f"Tutor: {tutor.getNome()} (CPF: {tutor.getCpf()})")
+        else:
+            QMessageBox.warning(self, "Erro", "Tutor não encontrado!")
+            self.close()
+
+    def buscar_tutor(self):
+        """Abre diálogo para buscar um tutor"""
+        from tela_busca_tutor import TelaBuscaTutor  # Você precisará implementar esta tela
+        
+        tela_busca = TelaBuscaTutor(self)
+        if tela_busca.exec():
+            self.tutor_id = tela_busca.tutor_selecionado.getId()
+            self.carregar_dados_tutor()
+
+    def cadastrar_pet(self):
+        """Realiza o cadastro de um novo pet"""
+        # Verificar se tem um tutor associado
+        if not self.tutor_id:
+            QMessageBox.warning(self, "Atenção", "Selecione um tutor primeiro!")
+            return
+            
+        # Obter dados do formulário
+        nome = self.input_nome.text().strip()
+        especie = self.input_especie.text().strip()
+        raca = self.input_raca.text().strip()
+        sexo = self.combo_sexo.currentText()
+        cor = self.input_cor.text().strip()
+        data_nascimento = self.input_data_nascimento.date().toString("yyyy-MM-dd")
+        peso = self.input_peso.text().replace(",", ".")  # Padroniza decimal
+        castrado = self.check_castrado.isChecked()
+        
+        # Validações básicas
+        if not all([nome, especie]):
+            QMessageBox.warning(self, "Atenção", "Preencha pelo menos nome e espécie!")
+            return
+            
+        try:
+            peso_float = float(peso) if peso else None
+        except ValueError:
+            QMessageBox.warning(self, "Peso Inválido", "Informe um peso válido!")
+            return
+            
+        # Criar o novo pet
+        try:
+            pet = PetService.cadastrar_pet(
+                nome=nome,
+                especie=especie,
+                raca=raca if raca else None,
+                sexo=sexo,
+                cor=cor if cor else None,
+                data_nascimento=data_nascimento,
+                peso=peso_float,
+                castrado=castrado,
+                id_tutor=self.tutor_id,
+                id_usuario=self.usuario_atendente.getId()
+            )
+            
+            if pet:
+                QMessageBox.information(
+                    self, 
+                    "Sucesso", 
+                    f"Pet cadastrado com sucesso!\n\nNome: {nome}\nTutor ID: {self.tutor_id}"
+                )
+                self.limpar_formulario()
+        except Exception as e:
+            QMessageBox.critical(self, "Erro", f"Ocorreu um erro ao cadastrar: {str(e)}")
+
+    def limpar_formulario(self):
+        """Limpa todos os campos do formulário, exceto o tutor"""
+        self.input_nome.clear()
+        self.input_especie.clear()
+        self.input_raca.clear()
+        self.combo_sexo.setCurrentIndex(0)
+        self.input_cor.clear()
+        self.input_data_nascimento.setDate(QDate.currentDate())
+        self.input_peso.clear()
+        self.check_castrado.setChecked(False)
+        self.input_nome.setFocus()
+

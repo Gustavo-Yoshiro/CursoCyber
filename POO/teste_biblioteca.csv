@@ -1,0 +1,13 @@
+Título,Autor,Ano,Gênero,ISBN,Disponível
+Dom Casmurro,Machado de Assis,1899,Romance,987654321,False
+O Senhor dos Anéis,J.R.R. Tolkien,1954,Fantasia,111222333,False
+
+ISBN
+123456789
+123456789
+987654321
+111222333
+
+ID,Nome,Livros Emprestados
+1,Alice,"1984, Dom Casmurro, O Senhor dos Anéis"
+2,Carlos,

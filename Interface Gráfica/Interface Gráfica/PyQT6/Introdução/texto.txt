@@ -1,0 +1,60 @@
+
+### 🧠 O que é o PyQt6?
+
+O **PyQt6** é um *framework* que permite criar interfaces gráficas (GUIs) em Python usando os componentes visuais do Qt 6, uma biblioteca poderosa e multiplataforma muito usada em softwares profissionais.
+
+---
+
+### 🏗️ Estrutura básica de um aplicativo PyQt6
+
+Todo app PyQt6 segue essa estrutura:
+
+```python
+from PyQt6.QtWidgets import QApplication, QWidget
+
+app = QApplication([])             # Inicializa o app
+janela = QWidget()                 # Cria uma janela
+janela.setWindowTitle("Olá PyQt6")
+janela.show()                      # Exibe a janela
+app.exec()                         # Inicia o loop de eventos
+```
+
+---
+
+### 📦 Componentes e formas principais
+
+| Estrutura                    | Para quê serve                          | Exemplos                       |
+|-----------------------------|------------------------------------------|--------------------------------|
+| `QWidget`                   | Componente base (janela, painel, etc)    | Base de outras telas           |
+| `QMainWindow`               | Janela principal com menu, status, etc   | Telas mais completas           |
+| `QDialog`                   | Janelas modais ou pop-ups                | Confirmar, editar, alertar     |
+| `QPushButton`, `QLabel`     | Botões, textos estáticos                 | Ações, mensagens               |
+| `QLineEdit`, `QComboBox`    | Entrada de dados                        | Nome, email, seleção de itens  |
+| `QTableWidget`, `QListWidget`| Exibição de dados em tabela ou lista   | Históricos, listas             |
+| `QCalendarWidget`           | Visualização de datas                    | Agendamento, calendário        |
+
+---
+
+### 🎨 Como montar as interfaces
+
+Você tem duas formas principais de criar as telas:
+
+1. **Código puro:**  
+   Você instancia cada widget e monta o layout programaticamente.
+
+2. **Qt Designer (recomendado):**  
+   Ferramenta visual para criar `.ui` files, que depois você importa no Python com `uic.loadUi()` ou converte para `.py`.
+
+---
+
+### ✨ Ciclo de vida de um app PyQt6
+
+1. Criar o app com `QApplication`.
+2. Construir (ou carregar) a interface.
+3. Conectar os sinais (`.clicked.connect()`, por exemplo).
+4. Exibir com `.show()`.
+5. Rodar o loop de eventos com `app.exec()`.
+
+---
+
+Se quiser, posso te mostrar um exemplo real com `QtDesigner`, como a tela de cadastro de tutores do seu sistema da clínica veterinária 🐾. Só dizer!

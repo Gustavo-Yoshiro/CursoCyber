@@ -1,0 +1,65 @@
+Principais Widgets de Entrada
+ 1. QLineEdit - Entrada de texto simples
+ 2. QTextEdit - Entrada de texto multilinha
+ 3. QComboBox - Seleção em lista suspensa
+ 4. QSpinBox - Entrada numérica inteira
+ 5. QDoubleSpinBox - Entrada numérica decimal
+ 6. QDateEdit - Seleção de datas
+
+
+
+QLineEdit - Entrada de texto simples
+ from PyQt6.QtWidgets import QLineEdit
+ # Criação básica
+ input_nome = QLineEdit()
+ input_nome.setPlaceholderText("Digite seu nome")
+ # Definindo texto inicial
+ input_nome.setText("João Silva")
+ # Obtendo valor
+ nome = input_nome.text()
+
+
+QTextEdit - Entrada de texto multilinha
+ from PyQt6.QtWidgets import QTextEdit
+ text_area = QTextEdit()
+ text_area.setPlaceholderText("Digite suas observações...")
+ text_area.setMinimumHeight(100)
+ # Obtendo conteúdo
+ observacoes = text_area.toPlainText()
+
+
+QComboBox - Seleção em lista suspensa
+ from PyQt6.QtWidgets import QComboBox
+ combo_estados = QComboBox()
+ combo_estados.addItem("Selecione um estado")
+ combo_estados.addItems(["São Paulo", "Rio de Janeiro", "Minas Gerais"])
+ # Obtendo seleção atual
+ estado_selecionado = combo_estados.currentText()
+
+
+QSpinBox - Entrada numérica inteira
+ from PyQt6.QtWidgets import QSpinBox
+ spin_idade = QSpinBox()
+ spin_idade.setRange(0, 120)  # Valor mínimo e máximo
+ spin_idade.setValue(25)  
+# Obtendo valor
+ idade = spin_idade.value()
+ # Valor padrão
+
+
+QDoubleSpinBox - Entrada numérica decimal
+ from PyQt6.QtWidgets import QDoubleSpinBox
+ spin_altura = QDoubleSpinBox()
+ spin_altura.setRange(0.5, 2.5)
+ spin_altura.setSingleStep(0.01)  # Incremento
+ spin_altura.setValue(1.75)
+
+
+QDateEdit - Seleção de datas
+ from PyQt6.QtWidgets import QDateEdit
+ from PyQt6.QtCore import QDate
+ date_nascimento = QDateEdit()
+ date_nascimento.setDisplayFormat("dd/MM/yyyy")
+ date_nascimento.setDate(QDate(1990, 5, 15))
+ # Obtendo data
+ data = date_nascimento.date().toString("dd/MM/yyyy")

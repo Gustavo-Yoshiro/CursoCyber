@@ -1,0 +1,3 @@
+Para atendermos certas condições pro nosso algoritmo;
+Em vários outros cenários onde se diferencia alguma coisa que precisa ser comparada;
+Abre mais dinamicidade para nosso progrma;

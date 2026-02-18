@@ -1,0 +1,30 @@
+Importando dados csv
+ # Ler arquivo CSV básico
+ df = pd.read_csv('dados.csv')
+ # Ler arquivo com delimitador de tabulação e coluna de índice
+ df = pd.read_csv('dados.csv', sep='\t', index_col='ID')
+ # Interpretar valores ausentes e converter colunas para datas
+ df = pd.read_csv('dados.csv', na_values=['NA', 'n/a'], parse_dates=['Data'])
+
+
+Importando dados do excel
+ # Ler uma aba específica de um arquivo Excel
+ df = pd.read_excel('dados.xlsx', sheet_name='Planilha1')
+ # Ler apenas colunas específicas e definir tipos de dados
+ df = pd.read_excel('dados.xlsx', usecols=['Nome', 'Salário'], 
+dtype={'Salário': float})
+
+
+Importando dados json
+ # Ler JSON em formato padrão (dict-like)
+ df = pd.read_json('dados.json')
+ # Ler JSON em formato "records"
+ df = pd.read_json('dados.json', orient='records')
+
+
+Importando dados sql
+ con = sqlite3.connect("banco.db")
+ # Executar consulta SQL e importar resultados para um DataFrame
+ df = pd.read_sql("SELECT * FROM tabela", con)
+ # Definir uma coluna como índice ao importar
+ df = pd.read_sql("SELECT * FROM tabela", con, index_col='ID')

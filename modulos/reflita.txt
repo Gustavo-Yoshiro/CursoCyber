@@ -1,0 +1,17 @@
+1) Por que é importante organizar o códigos em módulos?
+
+
+
+2) Quais vantagens de reutilizar códigos através de bibliotecas internas e externas?
+
+
+
+3)Quando você deve optar pro usar importações especificas ao invés de importações genéricas?
+
+
+
+4)Como escolher bibliotecas externas adequadas para seus projetos?
+
+
+
+5)De que forma as boas praticas de importação e organização de módulos podem impactar a manutenção e escalabilidade do seu código?

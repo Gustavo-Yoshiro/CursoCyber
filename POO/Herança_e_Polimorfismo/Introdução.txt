@@ -1,0 +1,36 @@
+Herança
+ Permite que uma classe (filha) herde atributos e métodos de outra (pai).
+ Tipos de herança
+
+ Simples 
+ Uma classe filha herda de 
+uma pai.
+ class Cachorro(Animal):
+
+ Múltipla Herda de várias classes. class Hibrido(Pai1, Pai2):
+
+ Multinível Cadeia de herança (A → B 
+→ C).
+ class A:, class B(A):, class 
+C(B
+
+Método super()
+ ●    Acessa métodos da classe pai a partir da filha.
+ ●    Útil para extender funcionalidades (ex: adicionar atributos no __init__).
+
+ Exemplo
+ class Gato(Animal):
+    def __init__(self, nome, vidas=9):
+        super().__init__(nome)  # Chama __init__ de Animal
+        self.vidas = vidas
+ garfield = Gato("Garfield")
+ print(garfield.vidas)
+
+
+ Polimorfismo
+ ● Polimorfismo permite que métodos “iguais” se comportem de forma 
+diferente em classes diferentes.
+ ● Formas em Python:
+ ○ Sobrescrita de métodos (override): usado na herança
+ ○ Duck typing (tipagem dinâmica): usando mesmo nome de métodos 
+em classes diferentes.

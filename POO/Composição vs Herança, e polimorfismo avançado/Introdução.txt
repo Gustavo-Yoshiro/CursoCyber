@@ -1,0 +1,35 @@
+Composição
+ Definição: Construir objetos complexos combinando objetos menores.
+ Vantagens: Flexibilidade, evita hierarquias rígidas
+
+ Exemplo: Motor como componente
+ class Motor:
+ def ligar(self):
+ print("Motor ligado!")
+ class Carro:
+ def __init__(self):
+ self.motor = Motor()  # Composição: Carro "tem um" Motor
+ fusca = Carro()
+ fusca.motor.ligar()  # Saída: Motor ligado!
+
+
+ Agregação
+ Definição: Objetos independentes colaboram sem dependência vital.7
+
+  class Professor:
+ def __init__(self, nome):
+ self.nome = nome
+ class Departamento:
+ def __init__(self):
+ self.professores = []  # Agregação: Departamento "usa" Professores
+ depto = Departamento()
+ depto.professores.append(Professor("Dr. Silva"))
+
+
+ Herança Composição
+ Relação "é-um" (ex: Cachorro é 
+Animal)
+ Relação "tem-um" (ex: Carro tem 
+Motor)
+ Menos flexível Mais flexível
+ Útil para hierarquias Útil para sistemas modulares

@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Form</class>
+ <widget class="QWidget" name="Form">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>791</width>
+    <height>551</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Form</string>
+  </property>
+  <widget class="QLineEdit" name="lineEdit_NomeTutor">
+   <property name="geometry">
+    <rect>
+     <x>340</x>
+     <y>110</y>
+     <width>111</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="placeholderText">
+    <string>Digite o Nome</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_CPFTutor">
+   <property name="geometry">
+    <rect>
+     <x>340</x>
+     <y>150</y>
+     <width>113</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="placeholderText">
+    <string>Digite o CPF</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_TelefoneTutor">
+   <property name="geometry">
+    <rect>
+     <x>340</x>
+     <y>190</y>
+     <width>113</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="placeholderText">
+    <string>Digite o Telefone</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_EmailTutor">
+   <property name="geometry">
+    <rect>
+     <x>340</x>
+     <y>240</y>
+     <width>113</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="placeholderText">
+    <string>Digite o Email</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_EnderecoTutor">
+   <property name="geometry">
+    <rect>
+     <x>340</x>
+     <y>290</y>
+     <width>113</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <property name="placeholderText">
+    <string>Digite o Endereço</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButton_CadastrarTutor">
+   <property name="geometry">
+    <rect>
+     <x>340</x>
+     <y>380</y>
+     <width>93</width>
+     <height>28</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Cadastrar</string>
+   </property>
+  </widget>
+  <widget class="QComboBox" name="combo_genero">
+   <property name="geometry">
+    <rect>
+     <x>360</x>
+     <y>330</y>
+     <width>91</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <item>
+    <property name="text">
+     <string>Masculino</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Feminino</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Outros</string>
+    </property>
+   </item>
+   <item>
+    <property name="text">
+     <string>Prefiro não dizer</string>
+    </property>
+   </item>
+  </widget>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>320</x>
+     <y>330</y>
+     <width>31</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">color: black;</string>
+   </property>
+   <property name="text">
+    <string>Sexo</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="btn_cancelar">
+   <property name="geometry">
+    <rect>
+     <x>340</x>
+     <y>420</y>
+     <width>93</width>
+     <height>28</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Cancelar</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_2">
+   <property name="geometry">
+    <rect>
+     <x>-10</x>
+     <y>-10</y>
+     <width>791</width>
+     <height>571</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgba(255, 255, 255, 51); /* branco quase transparente */</string>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap>../../Clínica Veterinária (3).png</pixmap>
+   </property>
+  </widget>
+  <zorder>label_2</zorder>
+  <zorder>lineEdit_NomeTutor</zorder>
+  <zorder>lineEdit_CPFTutor</zorder>
+  <zorder>lineEdit_TelefoneTutor</zorder>
+  <zorder>lineEdit_EmailTutor</zorder>
+  <zorder>lineEdit_EnderecoTutor</zorder>
+  <zorder>pushButton_CadastrarTutor</zorder>
+  <zorder>combo_genero</zorder>
+  <zorder>label</zorder>
+  <zorder>btn_cancelar</zorder>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

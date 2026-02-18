@@ -1,0 +1,12 @@
+ Características principais:
+ ● Pode ser visto como uma coleção de Séries que compartilham um mesmo índice
+ ● Permite operações em linhas e colunas
+ ● Suporta diversos tipos de entrada de dados, incluindo dicionários, listas e arrays NumPy
+ ● Oferece funcionalidades poderosas para manipulação e análise de dados
+DataFrames
+ dados = {
+    'Nome': ['Ana', 'Bruno', 'Carlos'],
+    'Idade': [23, 35, 45],
+    'Cidade': ['São Paulo', 'Rio de Janeiro', 'Belo Horizonte']
+ }
+ df = pd.DataFrame(dados)
